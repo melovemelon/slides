@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LastMinute — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFFFF;
+    --champagne: #C9A96E;
+    --champagne-light: #E8D5B0;
+    --charcoal: #1C1C1E;
+    --charcoal-soft: #3A3A3C;
+    --text-body: #4A4A4C;
+    --glass-bg: rgba(255,255,255,0.55);
+    --glass-border: rgba(255,255,255,0.75);
+    --glass-shadow: rgba(180,160,130,0.18);
+  }
+
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+  }
+
+  /* ── Progress bar ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 2.5px; background: linear-gradient(90deg, var(--champagne), #E8C97A);
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    z-index: 100;
+    box-shadow: 0 0 8px rgba(201,169,110,0.6);
+  }
+
+  /* ── Slide counter ── */
+  #slide-counter {
+    position: fixed; top: 18px; right: 24px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; color: var(--charcoal-soft);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px; border-radius: 20px;
+    box-shadow: 0 2px 12px var(--glass-shadow);
+    z-index: 100;
+  }
+
+  /* ── Floating nav ── */
+  #floating-nav {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px; padding: 10px 20px;
+    box-shadow: 0 8px 32px var(--glass-shadow);
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--champagne-light); cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .nav-dot.active { background: var(--champagne); width: 22px; border-radius: 4px; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--charcoal-soft); font-size: 14px; padding: 2px 6px;
+    transition: color 0.2s;
+  }
+  .nav-btn:hover { color: var(--champagne); }
+
+  /* ── Slides wrapper ── */
+  #slides-container {
+    width: 100%; height: 100vh; position: relative; overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
+    pointer-events: none; overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1; transform: translateY(0);
+    pointer-events: all;
+  }
+
+  /* ── Glass card ── */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px var(--glass-shadow);
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 1 — TITLE
+  ──────────────────────────────────────────── */
+  #slide-1 {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .s1-left {
+    position: relative; overflow: hidden;
+  }
+  .s1-left img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.88) saturate(0.9);
+  }
+  .s1-left-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(28,28,30,0.35) 0%, rgba(28,28,30,0.08) 100%);
+  }
+  .s1-right {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 72px 64px;
+    background: var(--cream);
+  }
+  .s1-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 24px;
+  }
+  .s1-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 84px);
+    font-weight: 700; line-height: 1.0;
+    color: var(--charcoal); margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .s1-title span { color: var(--champagne); font-style: italic; }
+  .s1-tagline {
+    font-size: 16px; font-weight: 300; color: var(--text-body);
+    line-height: 1.65; max-width: 380px; margin-bottom: 48px;
+  }
+  .s1-pill {
+    display: inline-block; padding: 10px 24px;
+    background: var(--charcoal); color: #fff;
+    border-radius: 50px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 2 — HOOK / USER STORY
+  ──────────────────────────────────────────── */
+  #slide-2 {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .s2-left {
+    padding: 80px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .s2-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 28px;
+  }
+  .s2-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 50px);
+    line-height: 1.18; color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+  .s2-headline em { color: var(--champagne); font-style: italic; }
+  .s2-body {
+    font-size: 15px; line-height: 1.75; color: var(--text-body);
+    font-weight: 300; max-width: 400px;
+  }
+  .s2-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 56px 80px 0; gap: 16px;
+  }
+  .cost-card {
+    padding: 20px 24px; border-radius: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cost-card.glass { background: rgba(255,255,255,0.7); }
+  .cost-label { font-size: 13px; color: var(--text-body); font-weight: 400; }
+  .cost-price { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--charcoal); font-weight: 600; }
+  .cost-total-card {
+    padding: 22px 24px; border-radius: 16px;
+    background: var(--charcoal);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cost-total-label { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 400; }
+  .cost-total-price { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--champagne); font-weight: 700; }
+  .cost-note {
+    font-size: 12px; color: var(--text-body); text-align: center;
+    font-style: italic; margin-top: 4px;
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 3 — PROBLEM
+  ──────────────────────────────────────────── */
+  #slide-3 {
+    background: var(--charcoal);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 80px 72px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #slide-3::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,169,110,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(201,169,110,0.08) 0%, transparent 60%);
+  }
+  .s3-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+  .s3-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    color: var(--warm-white); line-height: 1.15;
+    max-width: 820px; margin-bottom: 64px;
+    position: relative; z-index: 1;
+  }
+  .s3-headline em { color: var(--champagne); font-style: italic; }
+  .s3-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; width: 100%; max-width: 820px;
+    position: relative; z-index: 1;
+  }
+  .s3-card {
+    padding: 32px 28px; border-radius: 20px; text-align: left;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .s3-card-label {
+    font-size: 10px; letter-spacing: 0.18em; font-weight: 600;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .s3-card-text {
+    font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.6; font-weight: 300;
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 4 — SOLUTION
+  ──────────────────────────────────────────── */
+  #slide-4 {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--cream);
+  }
+  .s4-left {
+    padding: 80px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .s4-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 28px;
+  }
+  .s4-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.2; color: var(--charcoal);
+    margin-bottom: 24px;
+  }
+  .s4-headline em { color: var(--champagne); font-style: italic; }
+  .s4-body {
+    font-size: 15px; line-height: 1.75; color: var(--text-body);
+    font-weight: 300; margin-bottom: 36px; max-width: 420px;
+  }
+  .win-cards { display: flex; flex-direction: column; gap: 14px; }
+  .win-card {
+    padding: 18px 22px; border-radius: 14px; display: flex; align-items: flex-start; gap: 16px;
+  }
+  .win-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--charcoal); color: var(--champagne);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0; font-weight: 600; font-family: 'Outfit', sans-serif;
+  }
+  .win-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--charcoal); margin-bottom: 3px; }
+  .win-text span { font-size: 12px; color: var(--text-body); font-weight: 300; }
+  .s4-right {
+    position: relative; overflow: hidden;
+  }
+  .s4-right img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+  .s4-badge {
+    position: absolute; top: 36px; left: 28px;
+    padding: 10px 20px; border-radius: 50px;
+    font-size: 12px; font-weight: 600; color: var(--charcoal); letter-spacing: 0.06em;
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 5 — HOW IT WORKS (Product Demo)
+  ──────────────────────────────────────────── */
+  #slide-5 {
+    background: var(--warm-white);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 60px 72px;
+  }
+  .s5-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 18px;
+    align-self: flex-start;
+  }
+  .s5-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    color: var(--charcoal); margin-bottom: 44px;
+    align-self: flex-start;
+  }
+  .s5-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 16px; width: 100%;
+  }
+  .step-card {
+    padding: 24px 18px; border-radius: 18px; text-align: center;
+    position: relative;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--charcoal); color: var(--champagne);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; margin: 0 auto 16px;
+  }
+  .step-title { font-size: 13px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+  .step-body { font-size: 12px; color: var(--text-body); line-height: 1.55; font-weight: 300; }
+  .step-connector {
+    position: absolute; top: 40px; right: -8px;
+    width: 16px; height: 2px; background: var(--champagne-light);
+    z-index: 1;
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 6 — MARKET OPPORTUNITY
+  ──────────────────────────────────────────── */
+  #slide-6 {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .s6-left {
+    padding: 80px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .s6-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 28px;
+  }
+  .s6-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.2; color: var(--charcoal); margin-bottom: 24px;
+  }
+  .s6-body {
+    font-size: 14px; line-height: 1.75; color: var(--text-body); font-weight: 300;
+    max-width: 380px;
+  }
+  .s6-right {
+    padding: 80px 56px 80px 0;
+    display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  }
+  .stat-card {
+    padding: 28px 24px; border-radius: 18px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700; color: var(--charcoal);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--champagne); }
+  .stat-label { font-size: 13px; color: var(--text-body); font-weight: 400; }
+
+  /* ────────────────────────────────────────────
+     SLIDE 7 (was 9) — IMPACT & VISION
+  ──────────────────────────────────────────── */
+  #slide-7 {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--charcoal);
+  }
+  .s7-left {
+    position: relative; overflow: hidden;
+  }
+  .s7-left img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75) saturate(0.8); }
+  .s7-left-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--charcoal) 100%);
+  }
+  .s7-right {
+    padding: 80px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .s7-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 28px;
+  }
+  .s7-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    color: var(--warm-white); line-height: 1.2; margin-bottom: 28px;
+  }
+  .s7-headline em { color: var(--champagne); font-style: italic; }
+  .s7-body {
+    font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.7);
+    font-weight: 300; margin-bottom: 36px; max-width: 380px;
+  }
+  .impact-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .impact-pill {
+    padding: 8px 16px; border-radius: 50px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 400;
+  }
+
+  /* ────────────────────────────────────────────
+     SLIDE 8 (was 10) — CLOSING
+  ──────────────────────────────────────────── */
+  #slide-8 {
+    background: var(--charcoal);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 80px 72px;
+    position: relative; overflow: hidden;
+  }
+  #slide-8::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(201,169,110,0.15) 0%, transparent 65%);
+  }
+  .s8-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--champagne); text-transform: uppercase; margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+  .s8-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 82px);
+    color: var(--warm-white); line-height: 1.05;
+    margin-bottom: 24px; max-width: 800px;
+    position: relative; z-index: 1;
+  }
+  .s8-headline em { color: var(--champagne); font-style: italic; }
+  .s8-tagline {
+    font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.65);
+    margin-bottom: 56px; position: relative; z-index: 1;
+  }
+  .s8-stats {
+    display: flex; gap: 48px; margin-bottom: 56px;
+    position: relative; z-index: 1;
+  }
+  .s8-stat { text-align: center; }
+  .s8-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--champagne); display: block;
+  }
+  .s8-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; }
+  .s8-pill {
+    display: inline-block; padding: 14px 36px;
+    background: var(--champagne); color: var(--charcoal);
+    border-radius: 50px; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; position: relative; z-index: 1;
+  }
+  .s8-brand {
+    position: absolute; bottom: 28px; right: 36px;
+    font-family: 'Playfair Display', serif; font-size: 14px;
+    color: rgba(255,255,255,0.2); font-style: italic; z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Slide Counter -->
+<div id="slide-counter">01 / 08</div>
+
+<!-- Slides -->
+<div id="slides-container">
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide active" id="slide-1">
+    <div class="s1-left">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="Salon"/>
+      <div class="s1-left-overlay"></div>
+    </div>
+    <div class="s1-right">
+      <p class="s1-eyebrow">Hackathon Pitch 2025</p>
+      <h1 class="s1-title">Last<span>Minute</span></h1>
+      <p class="s1-tagline">A real-time marketplace connecting customers with discounted last-minute beauty appointments — turning empty slots into opportunity.</p>
+      <span class="s1-pill">Look great. For less.</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: HOOK / USER STORY -->
+  <div class="slide" id="slide-2">
+    <div class="s2-left">
+      <p class="s2-eyebrow">The Story</p>
+      <h2 class="s2-headline">Meet Sarah.<br/>She wants to look <em>her best.</em></h2>
+      <p class="s2-body">Jerry finally asked Sarah out. She says yes — but wants to look amazing. She searches for a haircut, nails, and a quick facial. The prices add up fast. For a broke uni student, a full beauty routine just isn't realistic. So she settles. Or skips it entirely.</p>
+    </div>
+    <div class="s2-right">
+      <div class="cost-card glass">
+        <span class="cost-label">Haircut — local salon</span>
+        <span class="cost-price">$80–$100</span>
+      </div>
+      <div class="cost-card glass">
+        <span class="cost-label">Nail appointment</span>
+        <span class="cost-price">$60–$90</span>
+      </div>
+      <div class="cost-card glass">
+        <span class="cost-label">Express facial</span>
+        <span class="cost-price">$80–$120</span>
+      </div>
+      <div class="cost-total-card">
+        <span class="cost-total-label">Full beauty routine</span>
+        <span class="cost-total-price">up to $500</span>
+      </div>
+      <p class="cost-note">For a uni student? That's not realistic.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: PROBLEM -->
+  <div class="slide" id="slide-3">
+    <p class="s3-eyebrow">The Problem</p>
+    <h2 class="s3-headline">Customers want affordable services.<br/><em>Salons have unused capacity going to waste.</em></h2>
+    <div class="s3-cards">
+      <div class="s3-card">
+        <p class="s3-card-label">The Customer</p>
+        <p class="s3-card-text">Beauty services are too expensive for spontaneous bookings. Students and budget-conscious consumers either skip or compromise on quality.</p>
+      </div>
+      <div class="s3-card">
+        <p class="s3-card-label">The Salon</p>
+        <p class="s3-card-text">Cancellations and no-shows leave appointment slots empty every single day — losing revenue that can never be recovered.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: SOLUTION -->
+  <div class="slide" id="slide-4">
+    <div class="s4-left">
+      <p class="s4-eyebrow">The Solution</p>
+      <h2 class="s4-headline">A marketplace built for <em>last-minute</em> beauty.</h2>
+      <p class="s4-body">LastMinute connects customers with nearby beauty and wellness services offering discounted, unbooked appointments. Salons list their empty slots. Customers book instantly at a better price. Simple. Fast. Win-win.</p>
+      <div class="win-cards">
+        <div class="win-card glass">
+          <div class="win-icon">S</div>
+          <div class="win-text">
+            <strong>Salons fill empty slots</strong>
+            <span>Convert cancellations into real revenue, attract new customers</span>
+          </div>
+        </div>
+        <div class="win-card glass">
+          <div class="win-icon">C</div>
+          <div class="win-text">
+            <strong>Customers save money</strong>
+            <span>Discover high-quality services nearby at a fraction of the price</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s4-right">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80" alt="Salon interior"/>
+      <div class="s4-badge glass">LastMinute</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: HOW IT WORKS -->
+  <div class="slide" id="slide-5">
+    <p class="s5-eyebrow">Product Demo</p>
+    <h2 class="s5-headline">How Sarah uses LastMinute</h2>
+    <div class="s5-steps">
+      <div class="step-card glass">
+        <div class="step-num">1</div>
+        <p class="step-title">Browse the marketplace</p>
+        <p class="step-body">Sarah opens the app and sees a live feed of last-minute beauty deals nearby.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">2</div>
+        <p class="step-title">Filter by service</p>
+        <p class="step-body">She filters by nails, hair, skincare — finding exactly what she needs fast.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">3</div>
+        <p class="step-title">Switch to map view</p>
+        <p class="step-body">Nearby salons with open slots appear on the map — she picks one close to campus.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">4</div>
+        <p class="step-title">Check the listing</p>
+        <p class="step-body">Photos, reviews, pricing, and the salon's Instagram — everything she needs to feel confident.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">5</div>
+        <p class="step-title">Book instantly</p>
+        <p class="step-body">One tap. Appointment confirmed. Sarah looks amazing — and saved money doing it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: MARKET OPPORTUNITY -->
+  <div class="slide" id="slide-6">
+    <div class="s6-left">
+      <p class="s6-eyebrow">Market Opportunity</p>
+      <h2 class="s6-headline">A massive market shifting to on-demand.</h2>
+      <p class="s6-body">The global beauty and wellness industry is worth over $240 billion and growing. Consumer booking behaviour is rapidly shifting toward spontaneous, real-time discovery — especially among younger demographics. LastMinute is built for exactly that shift.</p>
+    </div>
+    <div class="s6-right">
+      <div class="stat-card glass">
+        <p class="stat-num"><span>$240</span>B+</p>
+        <p class="stat-label">Global beauty and wellness market</p>
+      </div>
+      <div class="stat-card glass">
+        <p class="stat-num"><span>30</span>%+</p>
+        <p class="stat-label">Appointment slots lost to no-shows and cancellations daily</p>
+      </div>
+      <div class="stat-card glass">
+        <p class="stat-num"><span>Gen Z</span></p>
+        <p class="stat-label">Drives spontaneous, on-demand service discovery and booking</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: IMPACT & VISION (formerly slide 9) -->
+  <div class="slide" id="slide-7">
+    <div class="s7-left">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=80" alt="Confident woman"/>
+      <div class="s7-left-overlay"></div>
+    </div>
+    <div class="s7-right">
+      <p class="s7-eyebrow">Impact + Vision</p>
+      <h2 class="s7-headline">Sarah's looking <em>fine.</em><br/>But the impact goes beyond one customer.</h2>
+      <p class="s7-body">Every day, salons lose revenue from empty slots. With LastMinute, those gaps become real opportunity — new customers, increased revenue, better use of time. As booking behaviour becomes on-demand, we believe service marketplaces will shift toward real-time discovery.</p>
+      <div class="impact-pills">
+        <span class="impact-pill">Salons earn more</span>
+        <span class="impact-pill">Customers save</span>
+        <span class="impact-pill">Zero wasted capacity</span>
+        <span class="impact-pill">Real-time discovery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: CLOSING (formerly slide 10) -->
+  <div class="slide" id="slide-8">
+    <p class="s8-eyebrow">LastMinute</p>
+    <h2 class="s8-headline">Turn unused capacity<br/>into <em>opportunity.</em></h2>
+    <p class="s8-tagline">Look great. For less. Always.</p>
+    <div class="s8-stats">
+      <div class="s8-stat">
+        <span class="s8-stat-num">$240B+</span>
+        <span class="s8-stat-label">Market Size</span>
+      </div>
+      <div class="s8-stat">
+        <span class="s8-stat-num">30%</span>
+        <span class="s8-stat-label">Slots Wasted Daily</span>
+      </div>
+      <div class="s8-stat">
+        <span class="s8-stat-num">Win-Win</span>
+        <span class="s8-stat-label">Salons + Customers</span>
+      </div>
+    </div>
+    <span class="s8-pill">LastMinute — Book smarter.</span>
+    <div class="s8-brand">LastMinute</div>
+  </div>
+
+</div>
+
+<!-- Floating Nav -->
+<div id="floating-nav">
+  <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">&#8592;</button>
+  <div id="nav-dots"></div>
+  <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">&#8594;</button>
+</div>
+
+<script>
+  const TOTAL = 8;
+  let current = 0;
+
+  const slides = document.querySelectorAll('.slide');
+  const progressBar = document.getElementById('progress-bar');
+  const slideCounter = document.getElementById('slide-counter');
+  const navDotsContainer = document.getElementById('nav-dots');
+
+  // Build nav dots
+  navDotsContainer.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    navDotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    const pct = ((current + 1) / TOTAL) * 100;
+    progressBar.style.width = pct + '%';
+    const num = String(current + 1).padStart(2, '0');
+    const tot = String(TOTAL).padStart(2, '0');
+    slideCounter.textContent = num + ' / ' + tot;
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(TOTAL - 1, index));
+    updateUI();
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
